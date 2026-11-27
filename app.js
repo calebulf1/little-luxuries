@@ -21,8 +21,8 @@
   }
   function toks(s) { return norm(s).split(" ").filter(Boolean).map(stem); }
   var SYN = {
-    candle: ["candle", "room fragrance", "wax", "trudon", "diptyque"],
-    coffee: ["coffee", "espresso", "pour over", "grinder", "moka", "latte", "bean", "cometeer"],
+    candle: ["candle", "room fragrance", "candles fragrance"],
+    coffee: ["coffee", "espresso", "pour over", "moka", "latte", "cometeer"],
     espresso: ["espresso", "coffee"],
     headphone: ["headphone", "earbud", "earphone", "airpod", "audio"],
     earbud: ["earbud", "airpod", "headphone"],
@@ -104,10 +104,11 @@
         if (p._all.indexOf(syn) > -1) { s = 3; break; }
       }
     }
-    if (!s && (fuzzy(p._brand, t) || fuzzy(p._title, t))) s = 2;
+    if (!s && allowFuzzy && (fuzzy(p._brand, t) || fuzzy(p._title, t))) s = 2;
     return s;
   }
-  function search(list, q) {
+  var allowFuzzy = false;  // typo matching runs only when the exact search finds nothing ("trudom" -> Trudon, but "candles" never matches "handles")
+  function searchPass(list, q) {
     var qt = toks(q).filter(function (t) { return ["the", "and", "a", "for", "of", "with"].indexOf(t) < 0; });
     if (!qt.length) return list.slice();
     var andHits = [], orHits = [];
@@ -120,6 +121,12 @@
     var hits = andHits.length ? andHits : orHits;
     hits.sort(function (a, b) { return b[0] - a[0]; });
     return hits.map(function (h) { h[1]._score = h[0]; return h[1]; });
+  }
+  function search(list, q) {
+    allowFuzzy = false;
+    var r = searchPass(list, q);
+    if (!r.length) { allowFuzzy = true; r = searchPass(list, q); allowFuzzy = false; }
+    return r;
   }
 
   /* ---------- render ---------- */
