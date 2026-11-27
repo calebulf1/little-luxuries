@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Luxuries</title>
+<meta name="description" content="Every Little Luxury Caleb Ulffers has recommended, in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="#" id="home-link">Little Luxuries</a>
+  <p class="tagline">Every Little Luxury I&rsquo;ve recommended</p>
+  <label class="search" for="q">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search candles, Trudon, coffee&hellip;" autocomplete="off" enterkeyhint="search">
+  </label>
+  <div class="tabs-wrap" id="tabs-wrap">
+    <nav class="tabs" id="tabs" aria-label="Categories">
+      <button type="button" data-cat="Home" aria-haspopup="true" aria-expanded="false">Home</button>
+      <button type="button" data-cat="Kitchen" aria-haspopup="true" aria-expanded="false">Kitchen</button>
+      <button type="button" data-cat="Tech" aria-haspopup="true" aria-expanded="false">Tech</button>
+      <button type="button" data-cat="Style &amp; Travel" aria-haspopup="true" aria-expanded="false">Style &amp; Travel</button>
+    </nav>
+    <div class="menu" id="menu" role="menu" hidden></div>
+  </div>
+</header>
+
+<main class="shop">
+  <div class="toolbar">
+    <div class="filters" id="filters" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <span aria-hidden="true">&middot;</span>
+      <button type="button" data-f="sale" aria-pressed="false">On sale</button>
+      <span aria-hidden="true">&middot;</span>
+      <button type="button" data-f="under50" aria-pressed="false">Under $50</button>
+    </div>
+    <label class="sort">Sort
+      <select id="sort">
+        <option value="new">Newest</option>
+        <option value="discount">Biggest discount</option>
+        <option value="low">Price, low to high</option>
+        <option value="high">Price, high to low</option>
+      </select>
+    </label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+  <p class="empty" id="empty" hidden>Nothing matches that yet. Try a brand, or a thing like &ldquo;candle&rdquo; or &ldquo;coffee&rdquo;.</p>
+  <div class="more"><button type="button" id="more" hidden>Show more</button></div>
+</main>
+
+<footer class="foot">
+  <button type="button" class="foot-email" id="open-email">Get the Little Luxuries email</button>
+  <p>Prices and sales change often; the store&rsquo;s page has the current price. Links on this page are affiliate links, so I may earn a commission when you buy. As an Amazon Associate I earn from qualifying purchases.</p>
+</footer>
+
+<div class="modal" id="email" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="email-title">
+    <button type="button" class="x" id="email-close" aria-label="Close">&times;</button>
+    <h2 id="email-title">The Little Luxuries Email</h2>
+    <p class="lede">One weekly email with my favorite Little Luxuries. Free.</p>
+    <form id="email-form" action="https://calebulf.substack.com/api/v1/free?nojs=true" method="post" target="ss-sink">
+      <input type="hidden" name="source" value="embed">
+      <input type="hidden" name="first_url" id="f-first-url">
+      <input type="hidden" name="current_url" id="f-current-url">
+      <input type="hidden" name="current_referrer" id="f-referrer">
+      <label class="sr" for="email-input">Email</label>
+      <input id="email-input" name="email" type="email" placeholder="Your email" required autocomplete="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="thanks" id="email-thanks" hidden>Thank you. Check your inbox for a note from Little Luxuries.</p>
+    <button type="button" class="no" id="email-no">No thanks</button>
+  </div>
+</div>
+<iframe name="ss-sink" class="sink" title="Newsletter signup" tabindex="-1" aria-hidden="true"></iframe>
+
+<script src="app.js"></script>
+</body>
+</html>

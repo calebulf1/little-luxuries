@@ -1,0 +1,126 @@
+[
+ {
+  "name": "Home",
+  "subs": [
+   {
+    "name": "Candles & Fragrance",
+    "count": 12
+   },
+   {
+    "name": "Bath & Body",
+    "count": 19
+   },
+   {
+    "name": "Bedding",
+    "count": 20
+   },
+   {
+    "name": "Furniture",
+    "count": 35
+   },
+   {
+    "name": "Lighting",
+    "count": 21
+   },
+   {
+    "name": "Rugs",
+    "count": 17
+   },
+   {
+    "name": "Decor",
+    "count": 14
+   },
+   {
+    "name": "Outdoor",
+    "count": 16
+   },
+   {
+    "name": "Home Care",
+    "count": 17
+   }
+  ]
+ },
+ {
+  "name": "Kitchen",
+  "subs": [
+   {
+    "name": "Coffee & Tea",
+    "count": 17
+   },
+   {
+    "name": "Cookware",
+    "count": 16
+   },
+   {
+    "name": "Knives & Tools",
+    "count": 10
+   },
+   {
+    "name": "Tabletop",
+    "count": 34
+   },
+   {
+    "name": "Drinkware & Bar",
+    "count": 13
+   },
+   {
+    "name": "Pantry",
+    "count": 13
+   }
+  ]
+ },
+ {
+  "name": "Tech",
+  "subs": [
+   {
+    "name": "Headphones",
+    "count": 25
+   },
+   {
+    "name": "Speakers & Soundbars",
+    "count": 27
+   },
+   {
+    "name": "TV & Home Theater",
+    "count": 6
+   },
+   {
+    "name": "Cameras",
+    "count": 5
+   },
+   {
+    "name": "Gadgets",
+    "count": 2
+   }
+  ]
+ },
+ {
+  "name": "Style & Travel",
+  "subs": [
+   {
+    "name": "Luggage",
+    "count": 47
+   },
+   {
+    "name": "Bags",
+    "count": 38
+   },
+   {
+    "name": "Shoes",
+    "count": 35
+   },
+   {
+    "name": "Clothing",
+    "count": 21
+   },
+   {
+    "name": "Sunglasses",
+    "count": 21
+   },
+   {
+    "name": "Fragrance & Accessories",
+    "count": 5
+   }
+  ]
+ }
+]
