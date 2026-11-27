@@ -27,7 +27,7 @@
     headphone: ["headphone", "earbud", "earphone", "airpod", "audio"],
     earbud: ["earbud", "airpod", "headphone"],
     soap: ["soap", "hand wash", "body wash", "cleanser", "bath"],
-    luggage: ["luggage", "suitcase", "carry on", "carryon", "travel"],
+    luggage: ["luggage", "suitcase", "carry on", "carryon", "duffel", "duffle", "weekender"],
     suitcase: ["suitcase", "luggage", "carry on"],
     bag: ["bag", "tote", "backpack", "duffel", "purse"],
     shoe: ["shoe", "sneaker", "boot", "loafer", "footwear", "sandal"],
@@ -77,8 +77,8 @@
   function index(p) {
     p._brand = toks(p.brand);
     p._title = toks(p.title);
-    p._cat = toks([p.category, p.shopmy_category, p.shopmy_department, p.amazon_category].join(" "));
-    p._ep = toks((p.episodes || []).join(" ") + " " + (p.store || ""));
+    p._cat = toks([p.sub, p.shopmy_category].join(" "));  // the broad tab name ("Style & Travel") would make every bag match "travel"
+    p._ep = toks(p.store || "");  // episode titles are left out: a luggage episode shouldn't make its soap match "luggage"
     p._all = " " + [p._brand, p._title, p._cat, p._ep].map(function (a) { return a.join(" "); }).join(" ") + " ";
   }
   function hasPrefix(arr, t) {
