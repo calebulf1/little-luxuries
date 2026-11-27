@@ -108,17 +108,36 @@
     return s;
   }
   var allowFuzzy = false;  // typo matching runs only when the exact search finds nothing ("trudom" -> Trudon, but "candles" never matches "handles")
+  function nameHit(p, t) {  // the word is in the product's own name or brand (not just its category)
+    if (hasPrefix(p._brand, t) || hasPrefix(p._title, t)) return true;
+    var syns = SYN[t] || [];
+    for (var i = 0; i < syns.length; i++) {
+      var w = toks(syns[i]);
+      if (w.length === 1 && (hasPrefix(p._title, w[0]) || hasPrefix(p._brand, w[0]))) return true;
+    }
+    return false;
+  }
   function searchPass(list, q) {
-    var qt = toks(q).filter(function (t) { return ["the", "and", "a", "for", "of", "with"].indexOf(t) < 0; });
+    var all = toks(q).filter(function (t) { return ["the", "and", "a", "for", "of", "with"].indexOf(t) < 0; });
+    // one- and two-letter words ("le" in "le labo") match half the catalog by prefix; keep them only if nothing else is typed
+    var qt = all.filter(function (t) { return t.length >= 3 || /\d/.test(t); });
+    if (!qt.length) qt = all;
     if (!qt.length) return list.slice();
-    var andHits = [], orHits = [];
+    var andHits = [], orHits = [], best = 0;
     list.forEach(function (p) {
-      var total = 0, matched = 0;
-      qt.forEach(function (t) { var s = scoreTok(p, t); if (s) { matched++; total += s; } });
-      if (matched === qt.length) andHits.push([total, p]);
-      else if (matched) orHits.push([total * matched / qt.length, p]);
+      var total = 0, matched = 0, named = 0;
+      qt.forEach(function (t) { var s = scoreTok(p, t); if (s) { matched++; total += s; if (nameHit(p, t)) named++; } });
+      if (matched === qt.length) andHits.push([total, p, named === qt.length]);
+      else if (matched) { orHits.push([total, p, false, matched]); if (matched > best) best = matched; }
     });
-    var hits = andHits.length ? andHits : orHits;
+    var hits;
+    if (andHits.length) {
+      // when enough products have every word in their own name, drop the ones that only matched by category
+      var named = andHits.filter(function (h) { return h[2]; });
+      hits = named.length >= 3 ? named : andHits;
+    } else {
+      hits = orHits.filter(function (h) { return h[3] === best; });  // partial matches: only the closest ones
+    }
     hits.sort(function (a, b) { return b[0] - a[0]; });
     return hits.map(function (h) { h[1]._score = h[0]; return h[1]; });
   }

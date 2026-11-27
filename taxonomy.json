@@ -8,7 +8,7 @@
    },
    {
     "name": "Bath & Body",
-    "count": 30
+    "count": 27
    },
    {
     "name": "Bedding",
@@ -20,7 +20,7 @@
    },
    {
     "name": "Lighting",
-    "count": 33
+    "count": 32
    },
    {
     "name": "Rugs",
@@ -28,7 +28,7 @@
    },
    {
     "name": "Decor",
-    "count": 22
+    "count": 23
    },
    {
     "name": "Outdoor",
@@ -36,7 +36,7 @@
    },
    {
     "name": "Home Care & Wellness",
-    "count": 38
+    "count": 37
    }
   ]
  },
@@ -45,15 +45,15 @@
   "subs": [
    {
     "name": "Coffee & Tea",
-    "count": 31
+    "count": 29
    },
    {
     "name": "Cookware & Appliances",
-    "count": 33
+    "count": 31
    },
    {
     "name": "Knives & Tools",
-    "count": 18
+    "count": 15
    },
    {
     "name": "Tabletop",
@@ -65,7 +65,7 @@
    },
    {
     "name": "Pantry",
-    "count": 33
+    "count": 31
    }
   ]
  },
@@ -74,11 +74,11 @@
   "subs": [
    {
     "name": "Headphones",
-    "count": 32
+    "count": 30
    },
    {
     "name": "Speakers & Soundbars",
-    "count": 31
+    "count": 30
    },
    {
     "name": "TV & Home Theater",
@@ -107,7 +107,7 @@
    },
    {
     "name": "Shoes",
-    "count": 46
+    "count": 45
    },
    {
     "name": "Clothing",
