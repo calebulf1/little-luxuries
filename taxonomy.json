@@ -4,39 +4,39 @@
   "subs": [
    {
     "name": "Candles & Fragrance",
-    "count": 12
-   },
-   {
-    "name": "Bath & Body",
-    "count": 19
-   },
-   {
-    "name": "Bedding",
-    "count": 20
-   },
-   {
-    "name": "Furniture",
     "count": 35
    },
    {
+    "name": "Bath & Body",
+    "count": 29
+   },
+   {
+    "name": "Bedding",
+    "count": 30
+   },
+   {
+    "name": "Furniture",
+    "count": 48
+   },
+   {
     "name": "Lighting",
-    "count": 21
+    "count": 34
    },
    {
     "name": "Rugs",
-    "count": 17
+    "count": 18
    },
    {
     "name": "Decor",
-    "count": 14
+    "count": 49
    },
    {
     "name": "Outdoor",
-    "count": 16
+    "count": 19
    },
    {
     "name": "Home Care",
-    "count": 17
+    "count": 20
    }
   ]
  },
@@ -45,27 +45,27 @@
   "subs": [
    {
     "name": "Coffee & Tea",
-    "count": 17
+    "count": 37
    },
    {
     "name": "Cookware",
-    "count": 16
+    "count": 31
    },
    {
     "name": "Knives & Tools",
-    "count": 10
+    "count": 19
    },
    {
     "name": "Tabletop",
-    "count": 34
+    "count": 47
    },
    {
     "name": "Drinkware & Bar",
-    "count": 13
+    "count": 59
    },
    {
     "name": "Pantry",
-    "count": 13
+    "count": 34
    }
   ]
  },
@@ -74,23 +74,23 @@
   "subs": [
    {
     "name": "Headphones",
-    "count": 25
+    "count": 50
    },
    {
     "name": "Speakers & Soundbars",
-    "count": 27
+    "count": 38
    },
    {
     "name": "TV & Home Theater",
-    "count": 6
+    "count": 9
    },
    {
     "name": "Cameras",
-    "count": 5
+    "count": 10
    },
    {
     "name": "Gadgets",
-    "count": 2
+    "count": 10
    }
   ]
  },
@@ -99,27 +99,27 @@
   "subs": [
    {
     "name": "Luggage",
-    "count": 47
+    "count": 64
    },
    {
     "name": "Bags",
-    "count": 38
+    "count": 46
    },
    {
     "name": "Shoes",
-    "count": 35
+    "count": 49
    },
    {
     "name": "Clothing",
-    "count": 21
+    "count": 35
    },
    {
     "name": "Sunglasses",
-    "count": 21
+    "count": 25
    },
    {
     "name": "Fragrance & Accessories",
-    "count": 5
+    "count": 6
    }
   ]
  }
