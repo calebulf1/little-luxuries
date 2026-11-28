@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var PAGE = 48;
-  var state = { q: "", cat: "", sub: "", f: "all", sort: "new", shown: PAGE };
+  var state = { q: "", cat: "", sub: "", f: "all", sort: "featured", shown: PAGE };
   var all = [], taxonomy = [];
   var $ = function (id) { return document.getElementById(id); };
   var grid = $("grid"), count = $("count"), empty = $("empty"), more = $("more"), qEl = $("q"), sortEl = $("sort");
@@ -187,6 +187,7 @@
     var searched = !!state.q.trim();
     list = searched ? search(list, state.q) : list.slice();
     var by = {
+      "new": function (a, b) { return (b.added || "").localeCompare(a.added || ""); },
       discount: function (a, b) { return (b.discount || 0) - (a.discount || 0); },
       low: function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price); },
       high: function (a, b) { return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); }
@@ -221,7 +222,7 @@
       if (state.cat) u.searchParams.set("cat", state.cat);
       if (state.cat && state.sub) u.searchParams.set("sub", state.sub);
       if (state.f !== "all") u.searchParams.set("f", state.f);
-      if (state.sort !== "new") u.searchParams.set("sort", state.sort);
+      if (state.sort !== "featured") u.searchParams.set("sort", state.sort);
       history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
     } catch (e) {}
   }
@@ -234,7 +235,7 @@
       var s = sp.get("sub") || "", tax = taxonomy.filter(function (x) { return x.name === state.cat; })[0];
       state.sub = tax && tax.subs.some(function (x) { return x.name === s; }) ? s : "";
       state.f = ["all", "sale", "under50"].indexOf(sp.get("f")) > -1 ? sp.get("f") : "all";
-      state.sort = ["new", "discount", "low", "high"].indexOf(sp.get("sort")) > -1 ? sp.get("sort") : "new";
+      state.sort = ["featured", "new", "discount", "low", "high"].indexOf(sp.get("sort")) > -1 ? sp.get("sort") : "featured";
       qEl.value = state.q;
     } catch (e) {}
   }
@@ -309,7 +310,7 @@
   });
   sortEl.addEventListener("change", function () { state.sort = sortEl.value; state.shown = PAGE; render(); });
   $("home-link").addEventListener("click", function (e) {
-    e.preventDefault(); state = { q: "", cat: "", sub: "", f: "all", sort: "new", shown: PAGE }; qEl.value = ""; hideMenu(); render();
+    e.preventDefault(); state = { q: "", cat: "", sub: "", f: "all", sort: "featured", shown: PAGE }; qEl.value = ""; hideMenu(); render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   more.addEventListener("click", function () { state.shown += PAGE; render(); });
