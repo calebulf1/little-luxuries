@@ -4,6 +4,7 @@
   var PAGE = 48;
   var state = { q: "", cat: "", sub: "", f: "all", sort: "featured", shown: PAGE };
   var all = [], taxonomy = [];
+  var PAGE_CAT = document.body.getAttribute("data-cat") || "";  // category pages (/kitchen/ etc.) open on their own tab
   var $ = function (id) { return document.getElementById(id); };
   var grid = $("grid"), count = $("count"), empty = $("empty"), more = $("more"), qEl = $("q"), sortEl = $("sort");
 
@@ -170,9 +171,10 @@
     var rel = 'target="_blank" rel="noopener sponsored"';
     return '<li class="card">' +
       '<a class="img" href="' + esc(p.link) + '" ' + rel + ' tabindex="-1" aria-hidden="true">' +
-      '<img loading="lazy" decoding="async" src="' + esc(p.image) + '" alt="" onerror="this.style.visibility=\'hidden\'"></a>' +
+      '<img loading="lazy" decoding="async" src="' + esc(p.image) + '" alt="' + esc((p.brand || "") + " " + p.title) + '" onerror="this.style.visibility=\'hidden\'"></a>' +
       '<p class="brand">' + esc(p.brand || p.store || "") + "</p>" +
       '<h3 class="name">' + esc(p.title) + "</h3>" +
+      (p.take ? '<p class="take">“' + esc(p.take) + "”</p>" : "") +
       '<div class="price">' + priceHtml + "</div>" +
       '<a class="shopit" href="' + esc(p.link) + '" ' + rel + ">" + where + '<span class="sr"> ' + esc(p.brand) + " " + esc(p.title) + "</span></a>" +
       "</li>";
@@ -219,7 +221,7 @@
       var u = new URL(location.href);
       ["q", "cat", "sub", "f", "sort"].forEach(function (k) { u.searchParams.delete(k); });
       if (state.q.trim()) u.searchParams.set("q", state.q.trim());
-      if (state.cat) u.searchParams.set("cat", state.cat);
+      if (state.cat && state.cat !== PAGE_CAT) u.searchParams.set("cat", state.cat);
       if (state.cat && state.sub) u.searchParams.set("sub", state.sub);
       if (state.f !== "all") u.searchParams.set("f", state.f);
       if (state.sort !== "featured") u.searchParams.set("sort", state.sort);
@@ -230,7 +232,7 @@
     try {
       var sp = new URLSearchParams(location.search);
       state.q = sp.get("q") || "";
-      var c = sp.get("cat") || "";
+      var c = sp.get("cat") || PAGE_CAT;
       state.cat = ["Home", "Kitchen", "Tech", "Style & Travel"].indexOf(c) > -1 ? c : "";
       var s = sp.get("sub") || "", tax = taxonomy.filter(function (x) { return x.name === state.cat; })[0];
       state.sub = tax && tax.subs.some(function (x) { return x.name === s; }) ? s : "";
@@ -309,7 +311,7 @@
     state.f = b.dataset.f; state.shown = PAGE; render();
   });
   sortEl.addEventListener("change", function () { state.sort = sortEl.value; state.shown = PAGE; render(); });
-  $("home-link").addEventListener("click", function (e) {
+  if (!PAGE_CAT) $("home-link").addEventListener("click", function (e) {  // on category pages the wordmark is a plain link home
     e.preventDefault(); state = { q: "", cat: "", sub: "", f: "all", sort: "featured", shown: PAGE }; qEl.value = ""; hideMenu(); render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
