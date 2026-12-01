@@ -44,6 +44,10 @@ h2{font:700 clamp(30px,8vw,46px)/1.05 var(--sans);letter-spacing:-.02em;margin:0
 p{margin:0 0 12px;max-width:62ch}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .slot{aspect-ratio:1;border:1.5px dashed #BFBAB3;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--sans);letter-spacing:.06em;color:#A7A39D;text-transform:uppercase;text-decoration:none;overflow:hidden;background:transparent}
+.slot.pending{border:1.5px solid var(--red);color:var(--red);background:rgba(208,19,19,.04);flex-direction:column;gap:7px}
+.slot.pending i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.slot.pending i{animation:none}}
 .slot.filled{border-style:solid;border-color:var(--line);background:#fff}
 .slot img{max-width:78%;max-height:60%;object-fit:contain}
 .about{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
@@ -62,6 +66,7 @@ footer{padding:40px var(--gut) 0;font:500 13px/1.5 var(--sans);color:var(--muted
 footer a{color:var(--ink)}
 @media (max-width:520px){
   .grid{gap:8px}
+  .slot.pending{font-size:9.5px;letter-spacing:.03em}
   .about{grid-template-columns:96px 1fr}.about img{width:96px;height:96px}
 }
 </style>
@@ -165,6 +170,7 @@ const SERIES = {
   goal: 30000,
   closed: 0,
   lead: null,
+  pending: 3,        // deals in the works: shown as red "Pending" slots after the committed brands
   brands: []         // {name, logo, video}
 };
 const SLOTS = 15;   // three rows of five for now (Caleb 2026-12-01)
@@ -189,6 +195,7 @@ const SLOTS = 15;   // three rows of five for now (Caleb 2026-12-01)
     const el = document.createElement(b ? "a" : "div");
     el.className = "slot" + (b ? " filled" : "");
     if (b) { el.href = b.video; el.target = "_blank"; el.rel = "noopener"; const img = new Image(); img.src = b.logo; img.alt = b.name; el.appendChild(img); }
+    else if (i < SERIES.brands.length + (SERIES.pending || 0)) { el.className += " pending"; el.innerHTML = "<i aria-hidden=\"true\"></i>Pending"; }
     else el.textContent = "Brand";
     grid.appendChild(el);
   }
