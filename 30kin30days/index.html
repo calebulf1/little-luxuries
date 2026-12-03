@@ -49,6 +49,7 @@ p{margin:0 0 12px;max-width:62ch}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.slot.pending i{animation:none}}
 .slot.filled{border-style:solid;border-color:var(--line);background:#fff}
+.slot.closed{border:1.5px solid var(--accent);background:var(--accent);color:#fff}
 .slot img{max-width:78%;max-height:60%;object-fit:contain}
 .about{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
 .about img{width:120px;height:120px;object-fit:cover;border-radius:4px;filter:grayscale(1)}
@@ -170,7 +171,8 @@ const SERIES = {
   goal: 30000,
   closed: 5500,
   lead: null,
-  pending: 3,        // deals in the works: shown as green "Pending" slots after the committed brands
+  committed: 3,      // closed deals with no logo yet: shown as solid green "Closed" slots after the logo brands
+  pending: 4,        // deals in the works: shown as green "Pending" slots after the closed ones
   brands: []         // {name, logo, video}
 };
 const SLOTS = 15;   // three rows of five for now (Caleb 2026-12-01)
@@ -195,7 +197,8 @@ const SLOTS = 15;   // three rows of five for now (Caleb 2026-12-01)
     const el = document.createElement(b ? "a" : "div");
     el.className = "slot" + (b ? " filled" : "");
     if (b) { el.href = b.video; el.target = "_blank"; el.rel = "noopener"; const img = new Image(); img.src = b.logo; img.alt = b.name; el.appendChild(img); }
-    else if (i < SERIES.brands.length + (SERIES.pending || 0)) { el.className += " pending"; el.innerHTML = "<i aria-hidden=\"true\"></i>Pending"; }
+    else if (i < SERIES.brands.length + (SERIES.committed || 0)) { el.className += " closed"; el.textContent = "Closed"; }
+    else if (i < SERIES.brands.length + (SERIES.committed || 0) + (SERIES.pending || 0)) { el.className += " pending"; el.innerHTML = "<i aria-hidden=\"true\"></i>Pending"; }
     else el.textContent = "Brand";
     grid.appendChild(el);
   }
